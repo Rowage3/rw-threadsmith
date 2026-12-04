@@ -7,7 +7,7 @@
 **Sell your ranked-war gear with a forum post that stands out, not another generic list.**
 Sync your bazaar, inventory or Item Market, price everything in one vault, and export polished images of your shop ready to drop into a Torn forum post.
 
-[![Version](https://img.shields.io/badge/version-6.2.2-82c91e?style=flat-square&labelColor=222)](https://greasyfork.org/scripts/575393)
+[![Version](https://img.shields.io/badge/version-6.2.3-82c91e?style=flat-square&labelColor=222)](https://greasyfork.org/scripts/575393)
 [![License](https://img.shields.io/badge/license-GPL--3.0-74c0fc?style=flat-square&labelColor=222)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Torn.com-e0b73e?style=flat-square&labelColor=222)](https://www.torn.com/forums.php)
 [![Torn PDA](https://img.shields.io/badge/Torn%20PDA-supported-b197fc?style=flat-square&labelColor=222)](https://github.com/Manuito83/torn-pda)
@@ -116,7 +116,7 @@ Open the **Sync** tab, paste your API key and press **Sync**. Choose where to sy
 
 Only **ranked-war items** are kept: yellow, orange or red rarity with at least one bonus. Plain and white items are skipped. Faction-owned armory items are skipped on inventory syncs.
 
-Syncing is paced at about 85 requests per minute to protect your key. Items already in the vault need no extra lookup, so later syncs are fast. You can cancel at any time and keep what was fetched.
+Syncing is paced at about 85 requests per minute to protect your key. Bazaar sync uses the item details included in the listings, and inventory sync looks up new items in batches of up to 25. Items already in the vault need no extra lookup. You can cancel at any time without changing your vault.
 
 ### 2. Review the vault
 
@@ -231,7 +231,7 @@ Create a key in Torn under **Settings → API Keys**. Each sync source needs a d
 | Inventory | **Minimal** or higher |
 | Item Market | **Limited** or higher |
 
-Before every sync the script checks your key's level, and Custom keys are checked against their actual selections. If the key is too limited, sync stops with an explanation instead of failing halfway. Torn's API errors (wrong key, paused key, too many requests and so on) are explained in plain language and stay on screen.
+Before every sync the script checks your key's level, and Custom keys are checked against their actual selections. For Bazaar sync, a Custom key needs the Bazaar selection and sensitive data enabled, or legacy permissions. If the key is too limited, sync stops with an explanation instead of failing halfway. Torn's API errors (wrong key, paused key, too many requests and so on) are explained in plain language and stay on screen.
 
 ```mermaid
 flowchart TD
@@ -361,7 +361,7 @@ Since v5 the tool lives in your **My Forums** list on the forum page, as the **R
 Only ranked-war items are kept: yellow, orange or red rarity with at least one bonus. White items and plain gear are skipped on purpose. Also check that your key's level matches your sync source (see [API keys](#api-keys)); the Sync tab tells you if it doesn't.
 
 **My items are in my inventory, not my bazaar.**
-Switch **Config → Sync Source** to **Inventory** (needs a Minimal key or higher). Inventory has no prices, so type them in the Vault. Torn caches inventory for up to an hour, so very recent changes may take a while to appear.
+Switch **Config → Sync Source** to **Inventory** (needs a Minimal key or higher). Inventory has no prices, so type them in the Vault. Torn caches inventory for up to 15 minutes per category, so very recent changes may take a while to appear.
 
 **How do I put the images in my post?**
 Save the images, then add them to your Torn post in order, part 1 first. On desktop you can drag them into the editor. In Torn PDA, use the share sheet to save them to your photos first.
@@ -393,6 +393,20 @@ Nothing is sent anywhere except the Torn API, Torn's own item images and Google 
 ---
 
 ## Changelog
+
+### v6.2.3
+
+**Changed**
+- Bazaar sync now uses the item stats and bonuses returned in the listings directly, avoiding a separate API lookup for each new item when those details are available.
+- Inventory item details are fetched in batches of up to 25, with support for both the current and upcoming API response formats.
+- All Torn API calls use the same request pacing.
+- Key access is checked again before every sync. Custom Bazaar keys are also checked for sensitive data access or legacy permissions.
+- Inventory cache information updated from 1 hour to 15 minutes per category.
+
+**Fixed**
+- **Bazaar sync works with Torn's updated API response.** Grouped listings are split into individual items with their own UIDs and prices.
+- Pagination across Bazaar, Inventory and Item Market syncs.
+- Cancelled or failed syncs no longer save partial changes or incorrectly mark items as unlisted. Your existing vault stays unchanged.
 
 ### v6.2.2
 
