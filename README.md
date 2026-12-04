@@ -7,7 +7,7 @@
 **Sell your ranked-war gear with a forum post that stands out, not another generic list.**
 Sync your bazaar, inventory or Item Market, price everything in one vault, and export polished images of your shop ready to drop into a Torn forum post.
 
-[![Version](https://img.shields.io/badge/version-6.2.3-82c91e?style=flat-square&labelColor=222)](https://greasyfork.org/scripts/575393)
+[![Version](https://img.shields.io/badge/version-6.2.4-82c91e?style=flat-square&labelColor=222)](https://greasyfork.org/scripts/575393)
 [![License](https://img.shields.io/badge/license-GPL--3.0-74c0fc?style=flat-square&labelColor=222)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Torn.com-e0b73e?style=flat-square&labelColor=222)](https://www.torn.com/forums.php)
 [![Torn PDA](https://img.shields.io/badge/Torn%20PDA-supported-b197fc?style=flat-square&labelColor=222)](https://github.com/Manuito83/torn-pda)
@@ -30,6 +30,7 @@ RW ThreadSmith lives inside Torn's own forum page. It reads your listings throug
 - **Three sync sources.** Bazaar, inventory or Item Market, each labelled with the API key level it needs.
 - **Permanent vault.** Every ranked-war item you sync is kept. Mark items Sold or Hidden instead of losing them when they leave your bazaar.
 - **14 designs**, each with curated palettes, colour pickers, corner radius and spacing options.
+- **Searchable images.** Copy invisible HTML containing the names and bonuses of available items shown in your generated images.
 - **Auto-split.** Long shops are split into numbered images at clean breaks between items, with clear file names.
 - **Mug-protection markup.** Pad your listings against buy-muggers and have the padding stripped from the prices in your images. [Details below.](#mug-protection-markup)
 - **Two-level sorting and grouping**, set separately for weapons and armor.
@@ -138,7 +139,7 @@ On the **Output** tab, write a title and description, set up layout and sorting,
 
 ### 4. Post it
 
-Press **Save images** (or **Save / share** in Torn PDA), then add the images to your Torn post **in order, part 1 first**. On desktop you can drag them straight into the post editor.
+Press **Save images** (or **Save / share** in Torn PDA), then add the images to your Torn post **in order, part 1 first**. On desktop you can drag them straight into the post editor. Press **Copy invisible text HTML**, open the forum editor source view and paste the paragraph once alongside your images. Replace the old paragraph when updating your post. Sold and hidden items are not included in the searchable text.
 
 ---
 
@@ -393,6 +394,17 @@ Nothing is sent anywhere except the Torn API, Torn's own item images and Google 
 ---
 
 ## Changelog
+
+### v6.2.4
+
+**Added**
+- **Invisible searchable text for image posts.** The Copy invisible text HTML button generates a paragraph containing the names and bonuses of active items included in your images. Paste it into the forum editor source view so buyers can find your items through forum search without changing the appearance of your post.
+
+**Changed**
+- Slimmer scrollbars for the generated output and existing scrollable controls.
+
+**Fixed**
+- Generated images and searchable text are cleared while the output is being refreshed, preventing stale exports.
 
 ### v6.2.3
 
